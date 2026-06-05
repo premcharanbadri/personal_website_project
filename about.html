@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>About &amp; Résumé — Prem Charan Badri</title>
+<meta name="description" content="About Prem Charan Badri and full résumé — education, technical skills, work experience, and projects." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Work+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      fontFamily: { heading: ['Outfit','sans-serif'], body: ['Work Sans','sans-serif'], mono: ['JetBrains Mono','monospace'] },
+      colors: { ink: '#09090B', accent: '#2563EB' },
+    } },
+  };
+</script>
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { font-family: 'Work Sans', sans-serif; color: #09090B; background: #FAFAFA; }
+  h1,h2,h3,h4 { font-family: 'Outfit', sans-serif; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  .js .reveal { opacity: 0; transform: translateY(20px); transition: opacity .55s ease-out, transform .55s ease-out; }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  .nav-link.active { color: #09090B; }
+  .nav-link.active::after { content: ''; display: block; height: 2px; background: #2563EB; border-radius: 2px; margin-top: 2px; }
+
+  .resume-h { font-family:'Outfit',sans-serif; font-weight:700; font-size:1.05rem; padding-bottom:.4rem; border-bottom:1.5px solid #18181b; margin-bottom:.9rem; }
+  .resume-bullets li { position:relative; padding-left:1.15rem; margin-bottom:.32rem; color:#3f3f46; font-size:.9rem; line-height:1.5; }
+  .resume-bullets li::before { content:'▸'; position:absolute; left:0; color:#2563EB; }
+
+  a:focus-visible, button:focus-visible { outline: 3px solid #2563EB; outline-offset: 3px; border-radius: 6px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  }
+</style>
+</head>
+<body class="antialiased">
+
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-ink focus:text-white focus:px-4 focus:py-2 focus:rounded-lg">Skip to content</a>
+
+<!-- ====================== NAV ====================== -->
+<header class="fixed top-0 inset-x-0 z-50 border-b border-zinc-200/70 bg-[#FAFAFA]/85 backdrop-blur-md">
+  <nav class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between" aria-label="Primary">
+    <a href="./index.html" class="flex items-center gap-2 font-heading font-bold text-lg tracking-tight">
+      <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-ink text-white mono text-sm">PB</span>
+      <span class="hidden sm:inline">Prem Charan Badri</span>
+    </a>
+    <div class="hidden md:flex items-center gap-1">
+      <a href="./index.html" class="nav-link px-3 py-2 text-sm font-medium text-zinc-600 hover:text-ink transition-colors">Home</a>
+      <a href="./projects.html" class="nav-link px-3 py-2 text-sm font-medium text-zinc-600 hover:text-ink transition-colors">Projects</a>
+      <a href="./about.html" class="nav-link active px-3 py-2 text-sm font-medium text-zinc-600 hover:text-ink transition-colors" aria-current="page">About</a>
+      <a href="./index.html#contact" class="ml-2 inline-flex items-center rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 transition-colors cursor-pointer">Contact</a>
+    </div>
+    <button id="menuBtn" class="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-300 text-zinc-700 cursor-pointer" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+    </button>
+  </nav>
+  <div id="mobileMenu" class="md:hidden hidden border-t border-zinc-200 bg-[#FAFAFA]">
+    <div class="px-5 py-3 flex flex-col">
+      <a href="./index.html" class="mobile-link py-2.5 text-sm font-medium text-zinc-700">Home</a>
+      <a href="./projects.html" class="mobile-link py-2.5 text-sm font-medium text-zinc-700">Projects</a>
+      <a href="./about.html" class="mobile-link py-2.5 text-sm font-medium text-zinc-700">About</a>
+      <a href="./index.html#contact" class="mobile-link py-2.5 text-sm font-semibold text-accent">Contact</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="pt-16">
+
+<!-- ====================== ABOUT ====================== -->
+<section id="about" class="py-14 sm:py-20">
+  <div class="max-w-4xl mx-auto px-5 sm:px-8">
+    <p class="reveal mono text-xs font-medium uppercase tracking-widest text-accent">About me</p>
+    <h1 class="reveal mt-3 font-heading font-bold text-3xl sm:text-5xl tracking-tight">A bit about who I am</h1>
+    <div class="reveal mt-6 space-y-4 text-lg text-zinc-700 leading-relaxed">
+      <p>
+        I'm Prem Charan Badri, a Business Analytics master's student at UT Austin with an
+        undergraduate degree in Computer Science &amp; Business Systems. That mix is the
+        thread through everything I do: I'm comfortable building the software, training the
+        model, and explaining what the numbers mean for the business.
+      </p>
+      <p>
+        Across internships and projects I've shipped backend services and APIs, built
+        machine learning and imaging pipelines, and run analyses that turn raw data into
+        decisions. I care about fundamentals — clean architecture, the right data
+        structure, an algorithm I can reason about — and about writing code I can fully
+        explain rather than reaching for whatever is trendy.
+      </p>
+      <p>
+        I'm graduating in August 2026 and looking for roles across software engineering,
+        machine learning, and analytics. My full résumé is below.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ====================== RESUME ====================== -->
+<section id="resume" class="py-14 sm:py-20 border-t border-zinc-200 bg-white">
+  <div class="max-w-4xl mx-auto px-5 sm:px-8">
+    <div class="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4 mb-10 reveal">
+      <div>
+        <p class="mono text-xs font-medium uppercase tracking-widest text-accent">Résumé</p>
+        <h2 class="mt-3 font-heading font-bold text-3xl sm:text-4xl tracking-tight">Education, experience &amp; projects</h2>
+      </div>
+      <!-- EDIT ME: point href to ./assets/resume.pdf once you upload it -->
+      <a href="./assets/resume.pdf" download class="inline-flex items-center gap-2 self-start rounded-xl bg-ink px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-zinc-800 transition-colors cursor-pointer">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Download PDF
+      </a>
+    </div>
+
+    <div class="space-y-6">
+
+      <!-- Education -->
+      <div class="reveal rounded-2xl border border-zinc-200 bg-[#FAFAFA] p-7">
+        <h3 class="resume-h">Education</h3>
+        <div class="space-y-6">
+          <div>
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+              <p class="font-semibold text-ink">Master of Science, Business Analytics</p>
+              <span class="mono text-xs text-zinc-400">Jul 2025 &ndash; Aug 2026</span>
+            </div>
+            <p class="text-sm text-zinc-500">The University of Texas at Austin &middot; GPA 3.6 / 4.0</p>
+            <p class="mt-2 text-sm text-zinc-600"><span class="font-medium text-zinc-700">Relevant coursework:</span> Optimization, Machine Learning, Unstructured Data Analytics, Data Products for AI.</p>
+          </div>
+          <div>
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+              <p class="font-semibold text-ink">Bachelor of Technology, Computer Science &amp; Business Systems</p>
+              <span class="mono text-xs text-zinc-400">Oct 2020 &ndash; May 2024</span>
+            </div>
+            <p class="text-sm text-zinc-500">Gandhi Institute of Technology and Management (GITAM) &middot; GPA 9.12 / 10</p>
+            <p class="mt-2 text-sm text-zinc-600"><span class="font-medium text-zinc-700">Relevant coursework:</span> Database Management, Object-Oriented Programming, Operating Systems, Computer Networks, Computer Architecture, Compiler Design.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Technical Skills -->
+      <div class="reveal rounded-2xl border border-zinc-200 bg-[#FAFAFA] p-7">
+        <h3 class="resume-h">Technical Skills</h3>
+        <dl class="grid sm:grid-cols-2 gap-x-8 gap-y-4 text-sm">
+          <div class="flex gap-2">
+            <dt class="font-semibold text-zinc-800 shrink-0">Languages:</dt>
+            <dd class="text-zinc-600">Java, C++, Python, TypeScript, SQL</dd>
+          </div>
+          <div class="flex gap-2">
+            <dt class="font-semibold text-zinc-800 shrink-0">Machine Learning:</dt>
+            <dd class="text-zinc-600">XGBoost, Logistic Regression, EfficientNet, MedSAM, LLM agents, feature engineering</dd>
+          </div>
+          <div class="flex gap-2">
+            <dt class="font-semibold text-zinc-800 shrink-0">Backend &amp; APIs:</dt>
+            <dd class="text-zinc-600">FastAPI, REST, OData, WebSockets, SQLAlchemy</dd>
+          </div>
+          <div class="flex gap-2">
+            <dt class="font-semibold text-zinc-800 shrink-0">Cloud &amp; Data:</dt>
+            <dd class="text-zinc-600">AWS (Lambda, API Gateway, RDS, DynamoDB), GCP, Snowflake, OLAP/ETL</dd>
+          </div>
+          <div class="flex gap-2">
+            <dt class="font-semibold text-zinc-800 shrink-0">Algorithms:</dt>
+            <dd class="text-zinc-600">Dijkstra/A*, min-cost flow, CVRP heuristics, time-series forecasting</dd>
+          </div>
+          <div class="flex gap-2">
+            <dt class="font-semibold text-zinc-800 shrink-0">Tools &amp; Practices:</dt>
+            <dd class="text-zinc-600">Docker, Git, CI/CD, pytest, Tableau, Pandas</dd>
+          </div>
+        </dl>
+      </div>
+
+      <!-- Work Experience -->
+      <div class="reveal rounded-2xl border border-zinc-200 bg-[#FAFAFA] p-7">
+        <h3 class="resume-h">Work Experience</h3>
+        <div class="space-y-7">
+
+          <div>
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+              <p class="font-semibold text-ink">AI/ML Engineering Intern &mdash; AugmentedAI</p>
+              <span class="mono text-xs text-zinc-400">Dec 2025 &ndash; Apr 2026</span>
+            </div>
+            <p class="text-sm text-zinc-500">Austin, Texas, US</p>
+            <ul class="resume-bullets mt-3 space-y-2 text-sm text-zinc-600">
+              <li>Built an MRI imaging pipeline on GCP using MedSAM and EfficientNet-B3, applying GPU batching to resolve out-of-memory failures on high-resolution scans.</li>
+              <li>Designed a severity-based routing aggregation algorithm in cross-functional sprints that prioritized urgent cases and cut triage time.</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+              <p class="font-semibold text-ink">Systems Engineer &mdash; Tata Consultancy Services</p>
+              <span class="mono text-xs text-zinc-400">Jun 2024 &ndash; May 2025</span>
+            </div>
+            <p class="text-sm text-zinc-500">Kolkata, India</p>
+            <ul class="resume-bullets mt-3 space-y-2 text-sm text-zinc-600">
+              <li>Built ETL pipelines and RESTful OData APIs to sync ERP data via JSON payloads, enforcing ACID transactions for consistency across systems.</li>
+              <li>Developed OLAP data models and CDS views that reduced BI reporting latency by 40%.</li>
+              <li>Optimized queries and DDIC schemas using ST05/SAT trace analysis to lower CPU consumption.</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+              <p class="font-semibold text-ink">AWS Data Analytics Intern &mdash; AWS Academy (Eduskills)</p>
+              <span class="mono text-xs text-zinc-400">May 2023 &ndash; Jul 2023</span>
+            </div>
+            <p class="text-sm text-zinc-500">Visakhapatnam, India</p>
+            <ul class="resume-bullets mt-3 space-y-2 text-sm text-zinc-600">
+              <li>Built a serverless Library Management System with Lambda, API Gateway, RDS, and DynamoDB, handling high-concurrency ACID checkouts.</li>
+              <li>Ran stakeholder reviews and set up CI/CD with AWS CodePipeline for zero-downtime deployments.</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Projects -->
+      <div class="reveal rounded-2xl border border-zinc-200 bg-[#FAFAFA] p-7">
+        <h3 class="resume-h">Projects</h3>
+        <div class="space-y-7">
+
+          <div>
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+              <a href="./projects.html#project-routeiq" class="font-semibold text-ink hover:text-accent">RouteIQ &mdash; Logistics Platform</a>
+            </div>
+            <ul class="resume-bullets mt-3 space-y-2 text-sm text-zinc-600">
+              <li>Built a full-stack platform (FastAPI + React/TypeScript) that forecasts next-day demand per zone, repositions fleet with min-cost flow, and routes deliveries with CVRP.</li>
+              <li>Implemented graph algorithms from scratch &mdash; Dijkstra/A* on a congestion-weighted grid, SPFA min-cost max-flow, and Clarke-Wright savings with 2-opt.</li>
+              <li>Added a live WebSocket vehicle simulation and an LLM layer with a deterministic fallback so the app runs fully offline; covered by 31 pytest tests, ruff, mypy, Docker, and GitHub Actions CI.</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+              <a href="./projects.html#project-aws" class="font-semibold text-ink hover:text-accent">AWS Enterprise Backend Systems</a>
+            </div>
+            <ul class="resume-bullets mt-3 space-y-2 text-sm text-zinc-600">
+              <li>Designed four backend systems: a dead-letter-queue remediation service, a zero-trust access proxy (Java), a cost-aware query router (C++17), and an AWS agentic orchestrator.</li>
+              <li>Applied retry, routing, and access-control patterns to make each service resilient and cost-aware under load.</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+              <a href="./projects.html#project-nlp" class="font-semibold text-ink hover:text-accent">Agentic NL-to-SQL</a>
+            </div>
+            <ul class="resume-bullets mt-3 space-y-2 text-sm text-zinc-600">
+              <li>Built an agentic system that turns plain-English questions into SQL over the Chinook database and returns explained results.</li>
+              <li>Used schema-aware prompting and query validation so the agent generates correct, executable SQL.</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+              <a href="./projects.html#project-churn" class="font-semibold text-ink hover:text-accent">Churn Prediction &amp; Cohort Retention</a>
+            </div>
+            <ul class="resume-bullets mt-3 space-y-2 text-sm text-zinc-600">
+              <li>Trained an XGBoost churn model reaching 0.885 ROC-AUC and paired it with BTYD lifetime-value modeling.</li>
+              <li>Built a budget-aware retention rules engine that protected roughly $71.8K in revenue on the test set, with results visualized in Tableau.</li>
+            </ul>
+          </div>
+
+          <div>
+            <div class="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+              <a href="./projects.html#project-birthrate" class="font-semibold text-ink hover:text-accent">U.S. Birth-Rate Decline Analysis</a>
+            </div>
+            <ul class="resume-bullets mt-3 space-y-2 text-sm text-zinc-600">
+              <li>Analyzed 763K IPUMS census records with logistic regression and XGBoost (78% accuracy) to identify the drivers behind fertility decisions.</li>
+              <li>Translated model coefficients and feature importance into clear narratives about declining U.S. birth rates.</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ====================== FOOTER ====================== -->
+<footer class="border-t border-zinc-200 bg-[#FAFAFA]">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+    <p class="text-sm text-zinc-500">© <span id="year"></span> Prem Charan Badri</p>
+    <div class="flex items-center gap-4 text-sm">
+      <a href="mailto:premcharanbadri@gmail.com" class="text-zinc-500 hover:text-ink">Email</a>
+      <a href="https://www.linkedin.com/in/premcharanbadri" target="_blank" rel="noopener" class="text-zinc-500 hover:text-ink">LinkedIn</a>
+      <a href="https://github.com/premcharanbadri" target="_blank" rel="noopener" class="text-zinc-500 hover:text-ink">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" class="fixed bottom-6 right-6 z-50 hidden h-11 w-11 items-center justify-center rounded-full bg-ink text-white shadow-lg hover:bg-zinc-800 transition-colors cursor-pointer" aria-label="Back to top">
+  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script src="./assets/site.js"></script>
+</body>
+</html>

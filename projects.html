@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Projects — Prem Charan Badri</title>
+<meta name="description" content="Projects by Prem Charan Badri — backend systems, machine learning, and data analysis, with source links and the skills behind each one." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Work+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: { extend: {
+      fontFamily: { heading: ['Outfit','sans-serif'], body: ['Work Sans','sans-serif'], mono: ['JetBrains Mono','monospace'] },
+      colors: { ink: '#09090B', accent: '#2563EB' },
+    } },
+  };
+</script>
+<style>
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { font-family: 'Work Sans', sans-serif; color: #09090B; background: #FAFAFA; }
+  h1,h2,h3,h4 { font-family: 'Outfit', sans-serif; }
+  .mono { font-family: 'JetBrains Mono', monospace; }
+
+  .js .reveal { opacity: 0; transform: translateY(20px); transition: opacity .55s ease-out, transform .55s ease-out; }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  .nav-link.active { color: #09090B; }
+  .nav-link.active::after { content: ''; display: block; height: 2px; background: #2563EB; border-radius: 2px; margin-top: 2px; }
+
+  .skill-chip {
+    font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: #3f3f46;
+    background: #ffffff; border: 1px solid #e4e4e7; border-radius: 0.5rem;
+    padding: 0.3rem 0.65rem; transition: all .18s ease; cursor: pointer;
+  }
+  .skill-chip:hover { color: #2563EB; border-color: #2563EB; background: #eff6ff; transform: translateY(-1px); }
+
+  .filter-btn {
+    font-family: 'Work Sans', sans-serif; font-size: .8rem; font-weight: 600; color: #52525b;
+    background: #fff; border: 1px solid #e4e4e7; border-radius: 9999px;
+    padding: .4rem 1rem; cursor: pointer; transition: all .18s ease;
+  }
+  .filter-btn:hover { border-color: #2563EB; color: #2563EB; }
+  .filter-btn.active { background: #09090B; color: #fff; border-color: #09090B; }
+
+  a:focus-visible, button:focus-visible { outline: 3px solid #2563EB; outline-offset: 3px; border-radius: 6px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    * { animation-duration: .001ms !important; transition-duration: .001ms !important; }
+  }
+</style>
+</head>
+<body class="antialiased">
+
+<a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:bg-ink focus:text-white focus:px-4 focus:py-2 focus:rounded-lg">Skip to content</a>
+
+<!-- ====================== NAV ====================== -->
+<header class="fixed top-0 inset-x-0 z-50 border-b border-zinc-200/70 bg-[#FAFAFA]/85 backdrop-blur-md">
+  <nav class="max-w-6xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between" aria-label="Primary">
+    <a href="./index.html" class="flex items-center gap-2 font-heading font-bold text-lg tracking-tight">
+      <span class="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-ink text-white mono text-sm">PB</span>
+      <span class="hidden sm:inline">Prem Charan Badri</span>
+    </a>
+    <div class="hidden md:flex items-center gap-1">
+      <a href="./index.html" class="nav-link px-3 py-2 text-sm font-medium text-zinc-600 hover:text-ink transition-colors">Home</a>
+      <a href="./projects.html" class="nav-link active px-3 py-2 text-sm font-medium text-zinc-600 hover:text-ink transition-colors" aria-current="page">Projects</a>
+      <a href="./about.html" class="nav-link px-3 py-2 text-sm font-medium text-zinc-600 hover:text-ink transition-colors">About</a>
+      <a href="./index.html#contact" class="ml-2 inline-flex items-center rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-blue-700 transition-colors cursor-pointer">Contact</a>
+    </div>
+    <button id="menuBtn" class="md:hidden inline-flex h-10 w-10 items-center justify-center rounded-lg border border-zinc-300 text-zinc-700 cursor-pointer" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16M4 12h16M4 17h16" stroke-linecap="round"/></svg>
+    </button>
+  </nav>
+  <div id="mobileMenu" class="md:hidden hidden border-t border-zinc-200 bg-[#FAFAFA]">
+    <div class="px-5 py-3 flex flex-col">
+      <a href="./index.html" class="mobile-link py-2.5 text-sm font-medium text-zinc-700">Home</a>
+      <a href="./projects.html" class="mobile-link py-2.5 text-sm font-medium text-zinc-700">Projects</a>
+      <a href="./about.html" class="mobile-link py-2.5 text-sm font-medium text-zinc-700">About</a>
+      <a href="./index.html#contact" class="mobile-link py-2.5 text-sm font-semibold text-accent">Contact</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="pt-16">
+
+<!-- ====================== PROJECTS ====================== -->
+<section id="work" class="py-14 sm:py-20">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <div class="mb-8 reveal">
+      <p class="mono text-xs font-medium uppercase tracking-widest text-accent">Selected work</p>
+      <h1 class="mt-3 font-heading font-bold text-3xl sm:text-5xl tracking-tight">Projects</h1>
+      <p class="mt-4 max-w-2xl text-lg text-zinc-600">
+        I learn by building things that actually run — from backend systems and routing
+        algorithms to machine learning models and data analysis. Each project below is
+        something I built end to end and can walk through line by line.
+      </p>
+      <div class="mt-6 flex flex-wrap gap-2" role="group" aria-label="Filter projects by focus">
+        <button class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+        <button class="filter-btn" data-filter="dev" aria-pressed="false">Software Dev</button>
+        <button class="filter-btn" data-filter="ai" aria-pressed="false">AI / ML</button>
+        <button class="filter-btn" data-filter="analytics" aria-pressed="false">Analytics</button>
+      </div>
+    </div>
+    <p id="filterEmpty" class="hidden text-zinc-500 mb-6">No projects in this category yet.</p>
+
+    <div class="grid lg:grid-cols-2 gap-6">
+
+      <!-- RouteIQ (no public repo yet) -->
+      <article id="project-routeiq" data-cat="dev ai" class="project-card reveal group flex flex-col rounded-2xl border border-zinc-200 bg-white p-7 hover:border-accent/40 hover:shadow-lg transition-all duration-300 scroll-mt-24">
+        <div class="flex items-baseline justify-between gap-3">
+          <h2 class="font-heading font-bold text-xl sm:text-2xl tracking-tight">RouteIQ — Logistics Platform</h2>
+          <span class="mono text-xs text-zinc-400 shrink-0">01 / 05</span>
+        </div>
+        <p class="mt-3 text-sm sm:text-base text-zinc-600 leading-relaxed flex-1">
+          A full-stack platform for same-day delivery in Austin. It forecasts next-day
+          demand by zone, repositions the fleet, then plans the routes. I wrote the core
+          algorithms from scratch — Dijkstra and A* for shortest paths, min-cost flow for
+          repositioning, and Clarke-Wright savings with 2-opt for vehicle routing — behind
+          a FastAPI backend and a React front end, with live vehicle tracking over WebSockets.
+        </p>
+        <ul class="mt-5 flex flex-wrap gap-2">
+          <li class="mono text-xs text-zinc-600 bg-[#FAFAFA] border border-zinc-200 rounded-md px-2.5 py-1">FastAPI</li>
+          <li class="mono text-xs text-zinc-600 bg-[#FAFAFA] border border-zinc-200 rounded-md px-2.5 py-1">React / TypeScript</li>
+          <li class="mono text-xs text-zinc-600 bg-[#FAFAFA] border border-zinc-200 rounded-md px-2.5 py-1">Dijkstra / A*</li>
+          <li class="mono text-xs text-zinc-600 bg-[#FAFAFA] border border-zinc-200 rounded-md px-2.5 py-1">Min-Cost Flow</li>
+          <li class="mono text-xs text-zinc-600 bg-[#FAFAFA] border border-zinc-200 rounded-md px-2.5 py-1">CVRP</li>
+          <li class="mono text-xs text-zinc-600 bg-[#FAFAFA] border border-zinc-200 rounded-md px-2.5 py-1">WebSockets</li>
+        </ul>
+        <div class="mt-6 flex flex-wrap gap-4 text-sm font-semibold">
+          <span class="inline-flex items-center gap-1.5 text-zinc-400">Source — publishing soon</span>
+        </div>
+      </article>
+
+      <!-- AWS Enterprise -->
+      <article id="project-aws" data-cat="dev" class="project-card reveal group flex flex-col rounded-2xl border border-zinc-200 bg-white p-7 hover:border-accent/40 hover:shadow-lg transition-all duration-300 scroll-mt-24">
+        <div class="flex items-baseline justify-between gap-3">
+          <h2 class="font-heading font-bold text-xl sm:text-2xl tracking-tight">
+            <a href="https://github.com/premcharanbadri/AWS_Enterprise_Project" target="_blank" rel="noopener" class="hover:text-accent">AWS Enterprise Backend Systems</a>
+          </h2>
+          <span class="mono text-xs text-zinc-400 shrink-0">02 / 05</span>
+        </div>
+        <p class="mt-3 text-sm sm:text-base text-zinc-600 leading-relaxed flex-1">
+          Four backend systems I built to work through real infrastructure problems: an
+          engine that automatically retries failed messages stuck in a dead-letter queue,
+          a proxy that enforces zero-trust access to internal data, a query router written
+          in C++ that sends each SQL query to the cheapest engine that can handle it, and an
+          orchestrator for AWS agents. Each has its own write-up on the trade-offs.
+        </p>
+        <ul class="mt-5 flex flex-wrap gap-2">
+          <li class="mono text-xs text-zinc-600 bg-[#FAFAFA] border border-zinc-200 rounded-md px-2.5 py-1">Java</li>
+          <li class="mono text-xs text-zinc-600 bg-[#FAFAFA] border border-zinc-200 rounded-md px-2.5 py-1">C++17</li>
+          <li class="mono text-xs text-zinc-600 bg-[#FAFAFA] border border-zinc-200 rounded-md px-2.5 py-1">AWS SQS / DLQ</li>
+          <li class="mono text-xs text-zinc-600 bg-[#FAFAFA] border border-zinc-200 rounded-md px-2.5 py-1">RDS · Athena · Snowflake</li>
+          <li class="mono text-xs text-zinc-600 bg-[#FAFAFA] border border-zinc-200 rounded-md px-2.5 py-1">Zero-Trust Security</li>
+        </ul>
+        <div class="mt-6 flex flex-wrap gap-4 text-sm font-semibold">
+          <a href="https://premcharanbadri.github.io/AWS_Enterprise_Project/" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-accent hover:underline cursor-pointer">
+            Read the write-ups
+            <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 13l6-6M8 7h5v5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="https://github.com/premcharanbadri/AWS_Enterprise_Project" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-zinc-700 hover:text-ink hover:underline cursor-pointer">Source</a>
+        </div>
+      </article>
+
+      <!-- Agentic NLP to SQL -->
+      <article id="project-nlp" data-cat="ai" class="project-card reveal group flex flex-col rounded-2xl border border-zinc-200 bg-white p-7 hover:border-accent/40 hover:shadow-lg transition-all duration-300 scroll-mt-24">
+        <div class="flex items-baseline justify-between gap-3">
+          <h2 class="font-heading font-bold text-xl sm:text-2xl tracking-tight">
+            <a href="https://github.com/premcharanbadri/Agentic_NLP_To_SQL_Project" target="_blank" rel="noopener" class="hover:text-accent">Plain-English to SQL</a>
+          </h2>
+          <span class="mono text-xs text-zinc-400 shrink-0">03 / 05</span>
+        </div>
+        <p class="mt-3 text-sm sm:text-base text-zinc-600 leading-relaxed flex-1">
+          A tool that lets someone ask a question in plain English and get an answer from a
+          SQL database. It reads the schema, writes the query, runs it, and explains the
+          result back in words. I built it against the Chinook sample database — a digital
+          music store — so non-technical users can explore the data without knowing SQL.
+        </p>
+        <ul class="mt-5 flex flex-wrap gap-2">
+          <li class="mono text-xs text-zinc-600 bg-[#FAFAFA] border border-zinc-200 rounded-md px-2.5 py-1">Python</li>
+          <li class="mono text-xs text-zinc-600 bg-[#FAFAFA] border border-zinc-200 rounded-md px-2.5 py-1">LLM Agents</li>
+          <li class="mono text-xs text-zinc-600 bg-[#FAFAFA] border border-zinc-200 rounded-md px-2.5 py-1">Natural Language to SQL</li>
+          <li class="mono text-xs text-zinc-600 bg-[#FAFAFA] border border-zinc-200 rounded-md px-2.5 py-1">SQL</li>
+        </ul>
+        <div class="mt-6 flex flex-wrap gap-4 text-sm font-semibold">
+          <a href="https://github.com/premcharanbadri/Agentic_NLP_To_SQL_Project" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-accent hover:underline cursor-pointer">
+            Source
+            <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 13l6-6M8 7h5v5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- Churn -->
+      <article id="project-churn" data-cat="analytics ai" class="project-card reveal group flex flex-col rounded-2xl border border-zinc-200 bg-white p-7 hover:border-accent/40 hover:shadow-lg transition-all duration-300 scroll-mt-24">
+        <div class="flex items-baseline justify-between gap-3">
+          <h2 class="font-heading font-bold text-xl sm:text-2xl tracking-tight">
+            <a href="https://github.com/premcharanbadri/Prescriptive_Analytics_Churn_Prediction_Cohort_Retention" target="_blank" rel="noopener" class="hover:text-accent">Churn Prediction &amp; Customer Retention</a>
+          </h2>
+          <span class="mono text-xs text-zinc-400 shrink-0">04 / 05</span>
+        </div>
+        <p class="mt-3 text-sm sm:text-base text-zinc-600 leading-relaxed flex-1">
+          A churn project for a retailer with 2,500 households and 2.5M purchases. I built
+          recency, frequency, and spend features, trained an XGBoost model that caught 73%
+          of customers who later left (0.885 ROC-AUC), and wrote a rules engine that only
+          spends retention budget on customers worth saving. On the test set it protected
+          about $71.8K of revenue for $395 in coupons, with unit tests and a Tableau
+          dashboard for the results.
+        </p>
+        <ul class="mt-5 flex flex-wrap gap-2">
+          <li class="mono text-xs text-zinc-600 bg-[#FAFAFA] border border-zinc-200 rounded-md px-2.5 py-1">Python</li>
+          <li class="mono text-xs text-zinc-600 bg-[#FAFAFA] border border-zinc-200 rounded-md px-2.5 py-1">XGBoost</li>
+          <li class="mono text-xs text-zinc-600 bg-[#FAFAFA] border border-zinc-200 rounded-md px-2.5 py-1">Pandas</li>
+          <li class="mono text-xs text-zinc-600 bg-[#FAFAFA] border border-zinc-200 rounded-md px-2.5 py-1">Cohort Analysis</li>
+          <li class="mono text-xs text-zinc-600 bg-[#FAFAFA] border border-zinc-200 rounded-md px-2.5 py-1">Tableau</li>
+          <li class="mono text-xs text-zinc-600 bg-[#FAFAFA] border border-zinc-200 rounded-md px-2.5 py-1">pytest</li>
+        </ul>
+        <div class="mt-6 flex flex-wrap gap-4 text-sm font-semibold">
+          <a href="https://public.tableau.com/authoring/ExecutiveCustomerSuccessPredictiveChurnProject/Sheet3/Dashboard%201" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-accent hover:underline cursor-pointer">
+            Tableau dashboard
+            <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 13l6-6M8 7h5v5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a href="https://github.com/premcharanbadri/Prescriptive_Analytics_Churn_Prediction_Cohort_Retention" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-zinc-700 hover:text-ink hover:underline cursor-pointer">Source</a>
+        </div>
+      </article>
+
+      <!-- Birth Rate -->
+      <article id="project-birthrate" data-cat="analytics ai" class="project-card reveal group flex flex-col rounded-2xl border border-zinc-200 bg-white p-7 hover:border-accent/40 hover:shadow-lg transition-all duration-300 scroll-mt-24 lg:col-span-2">
+        <div class="flex items-baseline justify-between gap-3">
+          <h2 class="font-heading font-bold text-xl sm:text-2xl tracking-tight">
+            <a href="https://github.com/premcharanbadri/Birth_Rate_Decline_Analysis_Project" target="_blank" rel="noopener" class="hover:text-accent">What's Behind the U.S. Birth-Rate Decline</a>
+          </h2>
+          <span class="mono text-xs text-zinc-400 shrink-0">05 / 05</span>
+        </div>
+        <p class="mt-3 text-sm sm:text-base text-zinc-600 leading-relaxed flex-1 lg:max-w-3xl">
+          An analysis of why the U.S. birth rate has slipped below the replacement level of
+          2.1. Working with 763K census records from IPUMS, I compared logistic regression
+          (for interpretability) and XGBoost (78% accuracy) to find what predicts whether a
+          woman has two or more children. Marriage was the strongest factor by far. The
+          write-up turns the findings into concrete policy and workplace suggestions.
+        </p>
+        <ul class="mt-5 flex flex-wrap gap-2">
+          <li class="mono text-xs text-zinc-600 bg-[#FAFAFA] border border-zinc-200 rounded-md px-2.5 py-1">Python</li>
+          <li class="mono text-xs text-zinc-600 bg-[#FAFAFA] border border-zinc-200 rounded-md px-2.5 py-1">Logistic Regression</li>
+          <li class="mono text-xs text-zinc-600 bg-[#FAFAFA] border border-zinc-200 rounded-md px-2.5 py-1">XGBoost</li>
+          <li class="mono text-xs text-zinc-600 bg-[#FAFAFA] border border-zinc-200 rounded-md px-2.5 py-1">Pandas / Patsy</li>
+          <li class="mono text-xs text-zinc-600 bg-[#FAFAFA] border border-zinc-200 rounded-md px-2.5 py-1">IPUMS Census Data</li>
+        </ul>
+        <div class="mt-6 flex flex-wrap gap-4 text-sm font-semibold">
+          <a href="https://github.com/premcharanbadri/Birth_Rate_Decline_Analysis_Project" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 text-accent hover:underline cursor-pointer">
+            Source
+            <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 13l6-6M8 7h5v5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ====================== SKILLS ====================== -->
+<section id="skills" class="py-14 sm:py-20 border-t border-zinc-200 bg-white scroll-mt-20">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8">
+    <div class="mb-10 reveal">
+      <h2 class="font-heading font-bold text-3xl sm:text-4xl tracking-tight">Skills</h2>
+      <p class="mt-3 max-w-2xl text-zinc-600">Click any skill to jump to a project where I used it.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+      <div class="reveal rounded-2xl border border-zinc-200 bg-[#FAFAFA] p-6">
+        <h3 class="font-heading font-semibold text-lg mb-4">Languages</h3>
+        <div class="flex flex-wrap gap-2">
+          <a href="#project-aws" class="skill-chip">Java</a>
+          <a href="#project-aws" class="skill-chip">C++17</a>
+          <a href="#project-nlp" class="skill-chip">Python</a>
+          <a href="#project-routeiq" class="skill-chip">TypeScript</a>
+          <a href="#project-nlp" class="skill-chip">SQL</a>
+        </div>
+      </div>
+
+      <div class="reveal rounded-2xl border border-zinc-200 bg-[#FAFAFA] p-6">
+        <h3 class="font-heading font-semibold text-lg mb-4">Machine Learning</h3>
+        <div class="flex flex-wrap gap-2">
+          <a href="#project-nlp" class="skill-chip">LLM Agents</a>
+          <a href="#project-nlp" class="skill-chip">Natural Language to SQL</a>
+          <a href="#project-churn" class="skill-chip">XGBoost</a>
+          <a href="#project-birthrate" class="skill-chip">Logistic Regression</a>
+          <a href="#project-churn" class="skill-chip">Feature Engineering</a>
+        </div>
+      </div>
+
+      <div class="reveal rounded-2xl border border-zinc-200 bg-[#FAFAFA] p-6">
+        <h3 class="font-heading font-semibold text-lg mb-4">Backend &amp; Cloud</h3>
+        <div class="flex flex-wrap gap-2">
+          <a href="#project-routeiq" class="skill-chip">FastAPI</a>
+          <a href="#project-routeiq" class="skill-chip">WebSockets</a>
+          <a href="#project-aws" class="skill-chip">AWS SQS / DLQ</a>
+          <a href="#project-aws" class="skill-chip">Amazon RDS</a>
+          <a href="#project-aws" class="skill-chip">AWS Athena</a>
+          <a href="#project-aws" class="skill-chip">Snowflake</a>
+          <a href="#project-aws" class="skill-chip">Zero-Trust Security</a>
+        </div>
+      </div>
+
+      <div class="reveal rounded-2xl border border-zinc-200 bg-[#FAFAFA] p-6">
+        <h3 class="font-heading font-semibold text-lg mb-4">Algorithms</h3>
+        <div class="flex flex-wrap gap-2">
+          <a href="#project-routeiq" class="skill-chip">Dijkstra / A*</a>
+          <a href="#project-routeiq" class="skill-chip">Min-Cost Flow</a>
+          <a href="#project-routeiq" class="skill-chip">CVRP (Clarke-Wright / 2-opt)</a>
+          <a href="#project-routeiq" class="skill-chip">Forecasting</a>
+        </div>
+      </div>
+
+      <div class="reveal rounded-2xl border border-zinc-200 bg-[#FAFAFA] p-6">
+        <h3 class="font-heading font-semibold text-lg mb-4">Data &amp; Analysis</h3>
+        <div class="flex flex-wrap gap-2">
+          <a href="#project-churn" class="skill-chip">Pandas</a>
+          <a href="#project-birthrate" class="skill-chip">Patsy</a>
+          <a href="#project-churn" class="skill-chip">Tableau</a>
+          <a href="#project-churn" class="skill-chip">Cohort Analysis</a>
+          <a href="#project-birthrate" class="skill-chip">Exploratory Analysis</a>
+          <a href="#project-birthrate" class="skill-chip">IPUMS Census Data</a>
+        </div>
+      </div>
+
+      <div class="reveal rounded-2xl border border-zinc-200 bg-[#FAFAFA] p-6">
+        <h3 class="font-heading font-semibold text-lg mb-4">Engineering Practices</h3>
+        <div class="flex flex-wrap gap-2">
+          <a href="#project-churn" class="skill-chip">Unit Testing (pytest)</a>
+          <a href="#project-routeiq" class="skill-chip">CI / CD</a>
+          <a href="#project-aws" class="skill-chip">Design Patterns</a>
+          <a href="#project-aws" class="skill-chip">Fault Tolerance</a>
+          <a href="#project-routeiq" class="skill-chip">Docker</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ====================== FOOTER ====================== -->
+<footer class="border-t border-zinc-200 bg-[#FAFAFA]">
+  <div class="max-w-6xl mx-auto px-5 sm:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-3">
+    <p class="text-sm text-zinc-500">© <span id="year"></span> Prem Charan Badri</p>
+    <div class="flex items-center gap-4 text-sm">
+      <a href="mailto:premcharanbadri@gmail.com" class="text-zinc-500 hover:text-ink">Email</a>
+      <a href="https://www.linkedin.com/in/premcharanbadri" target="_blank" rel="noopener" class="text-zinc-500 hover:text-ink">LinkedIn</a>
+      <a href="https://github.com/premcharanbadri" target="_blank" rel="noopener" class="text-zinc-500 hover:text-ink">GitHub</a>
+    </div>
+  </div>
+</footer>
+
+<button id="toTop" class="fixed bottom-6 right-6 z-50 hidden h-11 w-11 items-center justify-center rounded-full bg-ink text-white shadow-lg hover:bg-zinc-800 transition-colors cursor-pointer" aria-label="Back to top">
+  <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19V5m0 0-6 6m6-6 6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</button>
+
+<script src="./assets/site.js"></script>
+</body>
+</html>

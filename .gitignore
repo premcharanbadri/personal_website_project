@@ -1,0 +1,9 @@
+# OS
+.DS_Store
+
+# Local tooling / preview config (not part of the site)
+.claude/
+
+# Unrelated project code that happens to live in this folder
+cost-aware-query-router/
+zero-trust-proxy-java/
